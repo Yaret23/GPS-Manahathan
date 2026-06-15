@@ -219,7 +219,7 @@ def fetch_osm_tolls_along_route(route_points, buffer_km=5):
                     "Content-Type": "application/x-www-form-urlencoded",
                     "User-Agent": "RutaMoradaGPS/1.0",
                 },
-                timeout=35,
+                timeout=5,
             )
 
             if response.status_code != 200:
