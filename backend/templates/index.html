@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ruta Manhattan</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+
+        .panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            width: 300px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .info {
+            font-size: 14px;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .legend {
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .line-blue {
+            display: inline-block;
+            width: 30px;
+            height: 5px;
+            background: blue;
+            border-radius: 4px;
+        }
+
+        .line-orange {
+            display: inline-block;
+            width: 30px;
+            height: 5px;
+            background: orange;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <h3>Ruta óptima</h3>
+    <p>Primer clic: origen</p>
+    <p>Segundo clic: destino</p>
+
+    <button onclick="calculateRoute()">Calcular ruta</button>
+    <button onclick="resetMap()">Reiniciar</button>
+
+    <div class="legend">
+        <p><span class="line-blue"></span> Ruta optimizada</p>
+        <p><span class="line-orange"></span> Ruta original OSRM</p>
+    </div>
+
+    <div class="info" id="info"></div>
+</div>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+const map = L.map('map').setView([19.4326, -99.1332], 11);
+
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+let origin = null;
+let destination = null;
+let originMarker = null;
+let destinationMarker = null;
+let optimizedLine = null;
+let originalLine = null;
+
+map.on('click', function(e) {
+    const coords = {
+        lat: e.latlng.lat,
+        lng: e.latlng.lng
+    };
+
+    if (!origin) {
+        origin = coords;
+        originMarker = L.marker([coords.lat, coords.lng])
+            .addTo(map)
+            .bindPopup('Origen')
+            .openPopup();
+
+        document.getElementById('info').innerHTML = 'Origen seleccionado';
+    } else if (!destination) {
+        destination = coords;
+        destinationMarker = L.marker([coords.lat, coords.lng])
+            .addTo(map)
+            .bindPopup('Destino')
+            .openPopup();
+
+        document.getElementById('info').innerHTML = 'Destino seleccionado';
+    }
+});
+
+function routeToCoordinates(route) {
+    return route.geometry.coordinates.map(coord => [
+        coord[1], coord[0]
+    ]);
+}
+
+async function calculateRoute() {
+    if (!origin || !destination) {
+        alert('Selecciona origen y destino');
+        return;
+    }
+
+    document.getElementById('info').innerHTML = 'Calculando ruta...';
+
+    const response = await fetch('/calculate-route', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ origin, destination })
+    });
+
+    const data = await response.json();
+
+    if (data.error) {
+        alert(data.error);
+        document.getElementById('info').innerHTML = '';
+        return;
+    }
+
+    const originalRoute = data.original;
+    const optimizedRoute = data.optimized;
+
+    const originalCoordinates = routeToCoordinates(originalRoute);
+    const optimizedCoordinates = routeToCoordinates(optimizedRoute);
+
+    if (originalLine) map.removeLayer(originalLine);
+    if (optimizedLine) map.removeLayer(optimizedLine);
+
+    originalLine = L.polyline(originalCoordinates, {
+        color: 'orange',
+        weight: 6,
+        opacity: 0.65
+    }).addTo(map);
+
+    optimizedLine = L.polyline(optimizedCoordinates, {
+        color: 'blue',
+        weight: 6,
+        opacity: 0.9
+    }).addTo(map);
+
+    map.fitBounds(optimizedLine.getBounds(), {
+        padding: [60, 60]
+    });
+
+    const analysis = optimizedRoute.analysis;
+
+    document.getElementById('info').innerHTML = `
+        <b>Ruta optimizada:</b><br>
+        Distancia: ${(optimizedRoute.distance / 1000).toFixed(2)} km<br>
+        Tiempo: ${(optimizedRoute.duration / 60).toFixed(0)} min<br>
+        Algoritmo: ${analysis.algorithm}<br>
+        UCS: ${analysis.ucs_cost_km}<br>
+        A*: ${analysis.astar_score}<br>
+        Greedy: ${analysis.greedy_score}<br>
+        Score final: ${analysis.final_score}<br><br>
+
+        <b>Ruta original OSRM:</b><br>
+        Distancia: ${(originalRoute.distance / 1000).toFixed(2)} km<br>
+        Tiempo: ${(originalRoute.duration / 60).toFixed(0)} min
+    `;
+}
+
+function resetMap() {
+    origin = null;
+    destination = null;
+
+    if (originMarker) map.removeLayer(originMarker);
+    if (destinationMarker) map.removeLayer(destinationMarker);
+    if (optimizedLine) map.removeLayer(optimizedLine);
+    if (originalLine) map.removeLayer(originalLine);
+
+    originMarker = null;
+    destinationMarker = null;
+    optimizedLine = null;
+    originalLine = null;
+
+    document.getElementById('info').innerHTML = '';
+}
+</script>
+
+</body>
+</html>
