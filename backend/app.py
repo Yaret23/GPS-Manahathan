@@ -4,7 +4,20 @@ import requests
 from algorithms import optimize_routes
 
 app = Flask(__name__)
-CORS(app)
+
+CORS(
+    app,
+    resources={
+        r"/*": {
+            "origins": [
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "https://grand-cheesecake-03a770.netlify.app",
+                "https://gp-mahattan-frontend.netlify.app",
+            ]
+        }
+    },
+)
 
 
 @app.route('/health')
@@ -70,8 +83,11 @@ def create_detour_points(zone):
     ]
 
 
-@app.route('/calculate-route', methods=['POST'])
+@app.route('/calculate-route', methods=['POST', 'OPTIONS'])
 def calculate_route():
+    if request.method == 'OPTIONS':
+        return jsonify({"status": "ok"}), 200
+
     try:
         data = request.json
 
@@ -114,15 +130,13 @@ def calculate_route():
                         detour_routes.extend(new_routes)
 
             if detour_routes:
-                detour_result = optimize_routes(
+                optimized_result = optimize_routes(
                     detour_routes,
                     origin,
                     destination,
                     config,
                     red_zones
                 )
-
-                optimized_result = detour_result
 
         return jsonify({
             "route": optimized_result["optimized"],
