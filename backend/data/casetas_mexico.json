@@ -1,0 +1,383 @@
+[
+  {
+    "name": "El Dorado",
+    "road": "Toluca - Atlacomulco",
+    "lat": 19.3652,
+    "lng": -99.7046,
+    "prices": { "moto": 27, "auto": 54, "camioneta": 77, "camion": 134 }
+  },
+  {
+    "name": "Atlacomulco",
+    "road": "Toluca - Atlacomulco",
+    "lat": 19.7778,
+    "lng": -99.8798,
+    "prices": { "moto": 27, "auto": 54, "camioneta": 77, "camion": 134 }
+  },
+  {
+    "name": "Atlacomulco - Jilotepec",
+    "road": "Arco Norte",
+    "lat": 19.8756,
+    "lng": -99.8119,
+    "prices": { "moto": 58, "auto": 116, "camioneta": 208, "camion": 208 }
+  },
+  {
+    "name": "Jilotepec",
+    "road": "México - Querétaro / Arco Norte",
+    "lat": 19.9511,
+    "lng": -99.5289,
+    "prices": { "moto": 58, "auto": 116, "camioneta": 208, "camion": 208 }
+  },
+  {
+    "name": "La Venta",
+    "road": "México - Toluca",
+    "lat": 19.3377,
+    "lng": -99.3216,
+    "prices": { "moto": 58, "auto": 116, "camioneta": 244, "camion": 244 }
+  },
+  {
+    "name": "La Marquesa",
+    "road": "México - Toluca",
+    "lat": 19.2949,
+    "lng": -99.3949,
+    "prices": { "moto": 58, "auto": 116, "camioneta": 244, "camion": 244 }
+  },
+  {
+    "name": "Tepotzotlán",
+    "road": "México - Querétaro",
+    "lat": 19.7204,
+    "lng": -99.2217,
+    "prices": { "moto": 56, "auto": 113, "camioneta": 226, "camion": 226 }
+  },
+  {
+    "name": "Jorobas",
+    "road": "México - Querétaro",
+    "lat": 19.8072,
+    "lng": -99.2135,
+    "prices": { "moto": 37, "auto": 74, "camioneta": 148, "camion": 148 }
+  },
+  {
+    "name": "Palmillas",
+    "road": "México - Querétaro",
+    "lat": 20.2492,
+    "lng": -99.9468,
+    "prices": { "moto": 56, "auto": 113, "camioneta": 226, "camion": 226 }
+  },
+  {
+    "name": "Ojo de Agua",
+    "road": "México - Pachuca",
+    "lat": 19.6819,
+    "lng": -98.9997,
+    "prices": { "moto": 33, "auto": 66, "camioneta": 132, "camion": 132 }
+  },
+  {
+    "name": "San Cristóbal",
+    "road": "México - Pachuca",
+    "lat": 19.6035,
+    "lng": -99.0175,
+    "prices": { "moto": 49, "auto": 98, "camioneta": 196, "camion": 196 }
+  },
+  {
+    "name": "México - Puebla",
+    "road": "México - Puebla",
+    "lat": 19.3500,
+    "lng": -98.9833,
+    "prices": { "moto": 113, "auto": 226, "camioneta": 487, "camion": 487 }
+  },
+  {
+    "name": "Chalco",
+    "road": "México - Chalco",
+    "lat": 19.2755,
+    "lng": -98.8978,
+    "prices": { "moto": 13, "auto": 26, "camioneta": 52, "camion": 52 }
+  },
+  {
+    "name": "San Marcos",
+    "road": "México - Puebla",
+    "lat": 19.3058,
+    "lng": -98.8581,
+    "prices": { "moto": 86, "auto": 173, "camioneta": 346, "camion": 346 }
+  },
+  {
+    "name": "San Martín Texmelucan",
+    "road": "México - Puebla",
+    "lat": 19.2841,
+    "lng": -98.4526,
+    "prices": { "moto": 33, "auto": 65, "camioneta": 130, "camion": 130 }
+  },
+  {
+    "name": "Tlalpan",
+    "road": "México - Cuernavaca",
+    "lat": 19.2825,
+    "lng": -99.1881,
+    "prices": { "moto": 70, "auto": 140, "camioneta": 280, "camion": 280 }
+  },
+  {
+    "name": "Alpuyeca",
+    "road": "Cuernavaca - Acapulco",
+    "lat": 18.7346,
+    "lng": -99.2665,
+    "prices": { "moto": 45, "auto": 90, "camioneta": 180, "camion": 180 }
+  },
+{
+  "name": "Tula",
+  "road": "Arco Norte",
+  "lat": 20.0435,
+  "lng": -99.3432,
+  "prices": {
+    "moto": 58,
+    "auto": 116,
+    "camioneta": 232,
+    "camion": 464
+  }
+},
+{
+  "name": "Ajoloapan",
+  "road": "Arco Norte",
+  "lat": 19.8537,
+  "lng": -99.0032,
+  "prices": {
+    "moto": 58,
+    "auto": 116,
+    "camioneta": 232,
+    "camion": 464
+  }
+},
+{
+  "name": "Calpulalpan",
+  "road": "Arco Norte",
+  "lat": 19.6021,
+  "lng": -98.5718,
+  "prices": {
+    "moto": 58,
+    "auto": 116,
+    "camioneta": 232,
+    "camion": 464
+  }
+},
+{
+  "name": "Texmelucan",
+  "road": "Arco Norte",
+  "lat": 19.2808,
+  "lng": -98.4318,
+  "prices": {
+    "moto": 58,
+    "auto": 116,
+    "camioneta": 232,
+    "camion": 464
+  }
+},
+{
+  "name": "Ecatepec",
+  "road": "México - Pachuca",
+  "lat": 19.6099,
+  "lng": -99.0317,
+  "prices": {
+    "moto": 49,
+    "auto": 98,
+    "camioneta": 196,
+    "camion": 392
+  }
+},
+{
+  "name": "Pirámides",
+  "road": "México - Pirámides",
+  "lat": 19.6934,
+  "lng": -98.8468,
+  "prices": {
+    "moto": 27,
+    "auto": 54,
+    "camioneta": 108,
+    "camion": 216
+  }
+},
+{
+  "name": "Lerma",
+  "road": "Toluca - Lerma",
+  "lat": 19.2882,
+  "lng": -99.5108,
+  "prices": {
+    "moto": 18,
+    "auto": 36,
+    "camioneta": 72,
+    "camion": 144
+  }
+},
+{
+  "name": "Zinacantepec",
+  "road": "Toluca - Valle de Bravo",
+  "lat": 19.2847,
+  "lng": -99.7344,
+  "prices": {
+    "moto": 22,
+    "auto": 44,
+    "camioneta": 88,
+    "camion": 176
+  }
+},
+{
+  "name": "Valle de Bravo",
+  "road": "Toluca - Valle de Bravo",
+  "lat": 19.1928,
+  "lng": -100.1315,
+  "prices": {
+    "moto": 35,
+    "auto": 70,
+    "camioneta": 140,
+    "camion": 280
+  }
+},
+{
+  "name": "Polotitlán",
+  "road": "México - Querétaro",
+  "lat": 20.2279,
+  "lng": -99.8157,
+  "prices": { "moto": 51, "auto": 103, "camioneta": 216, "camion": 415 }
+},
+{
+  "name": "Palmillas Bis",
+  "road": "México - Querétaro",
+  "lat": 20.1886,
+  "lng": -99.9345,
+  "prices": { "moto": 56, "auto": 113, "camioneta": 251, "camion": 482 }
+},
+{
+  "name": "Querétaro",
+  "road": "Querétaro - Celaya",
+  "lat": 20.5538,
+  "lng": -100.3272,
+  "prices": { "moto": 53, "auto": 107, "camioneta": 225, "camion": 425 }
+},
+{
+  "name": "Apaseo",
+  "road": "Querétaro - Irapuato",
+  "lat": 20.5373,
+  "lng": -100.5814,
+  "prices": { "moto": 24, "auto": 49, "camioneta": 99, "camion": 193 }
+},
+{
+  "name": "Polotitlán",
+  "road": "México - Querétaro",
+  "lat": 20.2279,
+  "lng": -99.8157,
+  "prices": { "moto": 51, "auto": 103, "camioneta": 216, "camion": 415 }
+},
+{
+  "name": "Querétaro Bis",
+  "road": "Querétaro - Libramiento Suroeste",
+  "lat": 20.5538,
+  "lng": -100.3272,
+  "prices": { "moto": 7, "auto": 15, "camioneta": 15, "camion": 15 }
+},
+{
+  "name": "Querétaro - Celaya",
+  "road": "Querétaro - Celaya",
+  "lat": 20.5373,
+  "lng": -100.5814,
+  "prices": { "moto": 50, "auto": 100, "camioneta": 196, "camion": 195 }
+},
+{
+  "name": "Apaseo El Grande",
+  "road": "Querétaro - Irapuato",
+  "lat": 20.5373,
+  "lng": -100.6924,
+  "prices": { "moto": 24, "auto": 49, "camioneta": 99, "camion": 193 }
+},
+{
+  "name": "Lerma",
+  "road": "México - Toluca",
+  "lat": 19.2882,
+  "lng": -99.5108,
+  "prices": { "moto": 18, "auto": 36, "camioneta": 72, "camion": 144 }
+},
+{
+  "name": "Zinacantepec",
+  "road": "Toluca - Valle de Bravo",
+  "lat": 19.2847,
+  "lng": -99.7344,
+  "prices": { "moto": 22, "auto": 44, "camioneta": 88, "camion": 176 }
+},
+{
+  "name": "Valle de Bravo",
+  "road": "Toluca - Valle de Bravo",
+  "lat": 19.1928,
+  "lng": -100.1315,
+  "prices": { "moto": 35, "auto": 70, "camioneta": 140, "camion": 280 }
+},
+{
+  "name": "Ecatepec",
+  "road": "México - Pachuca",
+  "lat": 19.6099,
+  "lng": -99.0317,
+  "prices": { "moto": 49, "auto": 98, "camioneta": 196, "camion": 392 }
+},
+{
+  "name": "Pachuca",
+  "road": "México - Pachuca",
+  "lat": 20.1011,
+  "lng": -98.7624,
+  "prices": { "moto": 42, "auto": 84, "camioneta": 168, "camion": 336 }
+},
+{
+  "name": "San José Iturbide",
+  "road": "Querétaro - SLP",
+  "lat": 21.0006,
+  "lng": -100.3834,
+  "prices": { "moto": 54, "auto": 108, "camioneta": 216, "camion": 432 }
+},
+{
+  "name": "Matehuala",
+  "road": "SLP - Matehuala",
+  "lat": 23.6485,
+  "lng": -100.6432,
+  "prices": { "moto": 63, "auto": 126, "camioneta": 252, "camion": 504 }
+},
+{
+  "name": "Amozoc",
+  "road": "Puebla - Orizaba",
+  "lat": 19.0453,
+  "lng": -98.0458,
+  "prices": { "moto": 45, "auto": 90, "camioneta": 180, "camion": 360 }
+},
+{
+  "name": "Esperanza",
+  "road": "Puebla - Orizaba",
+  "lat": 18.8661,
+  "lng": -97.3769,
+  "prices": { "moto": 65, "auto": 130, "camioneta": 260, "camion": 520 }
+},
+{
+  "name": "San José Iturbide",
+  "road": "Querétaro - SLP",
+  "lat": 21.0006,
+  "lng": -100.3834,
+  "prices": { "moto": 54, "auto": 108, "camioneta": 216, "camion": 432 }
+},
+{
+  "name": "Matehuala",
+  "road": "SLP - Matehuala",
+  "lat": 23.6485,
+  "lng": -100.6432,
+  "prices": { "moto": 63, "auto": 126, "camioneta": 252, "camion": 504 }
+},
+{
+  "name": "Tepatitlán",
+  "road": "Guadalajara - Lagos",
+  "lat": 20.8174,
+  "lng": -102.7602,
+  "prices": { "moto": 47, "auto": 94, "camioneta": 188, "camion": 376 }
+},
+{
+  "name": "Lagos de Moreno",
+  "road": "Guadalajara - León",
+  "lat": 21.3564,
+  "lng": -101.9368,
+  "prices": { "moto": 62, "auto": 124, "camioneta": 248, "camion": 496 }
+},
+{
+  "name": "Monterrey - Saltillo",
+  "road": "Monterrey - Saltillo",
+  "lat": 25.6675,
+  "lng": -100.5212,
+  "prices": { "moto": 60, "auto": 120, "camioneta": 240, "camion": 480 }
+}
+]

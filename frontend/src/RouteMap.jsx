@@ -142,7 +142,7 @@ export default function RouteMap() {
   try {
     setLoading(true)
 
-    const response = await axios.post('https://gps-manhattan-backend.onrender.com/calculate-route', {
+    const response = await axios.post('http://127.0.0.1:5000/calculate-route', {
       origin: startPoint,
       destination,
       vehicle_type: vehicleType,
