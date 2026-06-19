@@ -14,6 +14,7 @@ CORS(
                 "http://127.0.0.1:5173",
                 "https://grand-cheesecake-03a770.netlify.app",
                 "https://gp-mahattan-frontend.netlify.app",
+                "https://spontaneous-lolly-e07bc5.netlify.app",
             ]
         }
     },
